@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Hiseeu Camera Client</title>
+		<link rel="stylesheet" href="styles.css">
+	</head>
+	<body>
+		<div class="app-container">
+			<div class="navbar">
+				<div class="navbar-brand">Hiseeu Camera Client</div>
+				<div class="navbar-tabs">
+					<button class="nav-tab active" data-tab="live-view">Live View</button>
+					<button class="nav-tab disabled" data-tab="playback">Playback & Record</button>
+					<button class="nav-tab" data-tab="settings">Settings</button>
+				</div>
+			</div>
+
+			<div class="main-content">
+				<div class="tab-content active" id="live-view">
+					<div class="live-view-container">
+						<div class="camera-sidebar">
+							<h3>Cameras</h3>
+							<div class="camera-list" id="cameraList"><span>Loading cameras...</span></div>
+						</div>
+
+						<div class="grid-panel">
+							<div class="camera-grid-container">
+								<div class="camera-grid" id="cameraGrid"></div>
+							</div>
+
+							<div class="layout-controls">
+								<div class="layout-label">Grid Layout</div>
+								<div class="layout-buttons">
+									<button class="layout-btn active" data-layout="1x1" title="1 Stream">
+										<svg viewBox="0 0 24 24" fill="currentColor">
+											<rect x="2" y="2" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"/>
+										</svg>
+										<span>1×1</span>
+									</button>
+									<button class="layout-btn" data-layout="2x1" title="2 Streams">
+										<svg viewBox="0 0 24 24" fill="currentColor">
+											<rect x="2" y="2" width="9" height="20" fill="none" stroke="currentColor" stroke-width="2"/>
+											<rect x="13" y="2" width="9" height="20" fill="none" stroke="currentColor" stroke-width="2"/>
+										</svg>
+										<span>2×1</span>
+									</button>
+									<button class="layout-btn" data-layout="2x2" title="4 Streams">
+										<svg viewBox="0 0 24 24" fill="currentColor">
+											<rect x="2" y="2" width="9" height="9" fill="none" stroke="currentColor" stroke-width="2"/>
+											<rect x="13" y="2" width="9" height="9" fill="none" stroke="currentColor" stroke-width="2"/>
+											<rect x="2" y="13" width="9" height="9" fill="none" stroke="currentColor" stroke-width="2"/>
+											<rect x="13" y="13" width="9" height="9" fill="none" stroke="currentColor" stroke-width="2"/>
+										</svg>
+										<span>2×2</span>
+									</button>
+									<button class="layout-btn" data-layout="2x3" title="6 Streams">
+										<svg viewBox="0 0 24 24" fill="currentColor">
+											<rect x="2" y="2" width="9" height="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+											<rect x="13" y="2" width="9" height="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+											<rect x="2" y="10" width="9" height="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+											<rect x="13" y="10" width="9" height="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+											<rect x="2" y="18" width="9" height="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+											<rect x="13" y="18" width="9" height="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+										</svg>
+										<span>2×3</span>
+									</button>
+									<button class="layout-btn" data-layout="3x3" title="9 Streams">
+										<svg viewBox="0 0 24 24" fill="currentColor">
+											<rect x="2" y="2" width="6" height="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+											<rect x="9" y="2" width="6" height="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+											<rect x="16" y="2" width="6" height="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+											<rect x="2" y="9" width="6" height="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+											<rect x="9" y="9" width="6" height="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+											<rect x="16" y="9" width="6" height="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+											<rect x="2" y="16" width="6" height="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+											<rect x="9" y="16" width="6" height="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+											<rect x="16" y="16" width="6" height="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+										</svg>
+										<span>3×3</span>
+									</button>
+									<button class="layout-btn" data-layout="4x3" title="16 Streams">
+										<svg viewBox="0 0 24 24" fill="currentColor">
+											<g font-size="2" fill="none" stroke="currentColor" stroke-width="1">
+												<rect x="1" y="1" width="5" height="5"/>
+												<rect x="7" y="1" width="5" height="5"/>
+												<rect x="13" y="1" width="5" height="5"/>
+												<rect x="19" y="1" width="4" height="5"/>
+												<rect x="1" y="7" width="5" height="5"/>
+												<rect x="7" y="7" width="5" height="5"/>
+												<rect x="13" y="7" width="5" height="5"/>
+												<rect x="19" y="7" width="4" height="5"/>
+												<rect x="1" y="13" width="5" height="5"/>
+												<rect x="7" y="13" width="5" height="5"/>
+												<rect x="13" y="13" width="5" height="5"/>
+												<rect x="19" y="13" width="4" height="5"/>
+											</g>
+										</svg>
+										<span>4×4</span>
+									</button>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="tab-content" id="playback">
+					<div class="placeholder-content">
+						<p>Playback functionality coming soon...</p>
+					</div>
+				</div>
+
+				<div class="tab-content" id="settings">
+					<div class="settings-container">
+						<h2>DVR Connection Settings</h2>
+						<p class="settings-description">Configure your connection to the Hiseeu DVR system</p>
+						
+						<form class="settings-form">
+							<div class="form-group">
+								<label>IP Address & Port</label>
+								<div class="form-control-group">
+									<input 
+										type="text" id="dvrIpAddress" class="form-control"
+										placeholder="192.168.1.100" value=""
+									/>
+									<input 
+										type="number" id="dvrPort" class="form-control"
+										placeholder="80" value=""
+										min="1" max="65535"
+										style="width: 10em;"
+									/>
+								</div>
+								<small class="form-hint">IP address and port of your Hiseeu DVR</small>
+							</div>
+
+							<div class="form-group">
+								<label for="dvrUsername">Username</label>
+								<input 
+									type="text" id="dvrUsername" class="form-control"
+									placeholder="admin" value=""
+								/>
+								<small class="form-hint">DVR login username (typically 'admin')</small>
+							</div>
+
+							<div class="form-group">
+								<label for="dvrPassword">Password</label>
+								<input 
+									type="password" id="dvrPassword" class="form-control"
+									placeholder="••••••••" value=""
+								/>
+								<small class="form-hint">DVR login password</small>
+							</div>
+
+							<div class="form-actions">
+								<button type="button" class="btn btn-secondary" id="testConnectionBtn">
+									Test Connection
+								</button>
+								<button type="button" class="btn btn-primary" id="saveSettingsBtn">
+									Save Settings
+								</button>
+							</div>
+
+							<div id="settingsStatus" class="settings-status"></div>
+						</form>
+
+						<div class="form-danger-zone">
+							<h3>Danger Zone</h3>
+							<p>Clear all saved data and restart the app</p>
+							<button type="button" class="btn btn-danger" id="clearDataBtn">
+								Clear All Data
+							</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<script src="hiseeu-service.js"></script>
+		<script src="renderer.js"></script>
+	</body>
+</html>
