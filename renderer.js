@@ -70,9 +70,9 @@ class CameraApp {
 	}
 
 	_toggleCamera(cameraItem) {
-		const dimensions = { "1x1": [1, 1], "2x1": [2, 1], "2x2": [2, 2], "2x3": [2, 3], "3x3": [3, 3], "4x3": [4, 3] };
+		const dimensions = { "0x0": [0, 0], "1x1": [1, 1], "2x1": [2, 1], "2x2": [2, 2], "2x3": [2, 3], "3x3": [3, 3], "4x3": [4, 3] };
 		const currentLayout = this.currentLayout;
-		const prevLayout = currentLayout == "1x1" ? [1, 1] : Object.keys(dimensions)[Object.keys(dimensions).indexOf(currentLayout) - 1];
+		const prevLayout = currentLayout == "1x1" ? "1x1" : Object.keys(dimensions)[Object.keys(dimensions).indexOf(currentLayout) - 1];
 		const nextLayout = Object.keys(dimensions)[Object.keys(dimensions).indexOf(currentLayout) + 1];
 		const [cols, rows] = dimensions[currentLayout] || [1, 1];
 		const [colsPrev, rowsPrev] = dimensions[prevLayout] || [1, 1];
@@ -99,7 +99,7 @@ class CameraApp {
 			}
 			this.activeStreams.splice(index, 1);
 			cameraItem.classList.remove("selected");
-			
+
 			// Clear focus if removing the focused camera
 			if (this.focusedCameraId == cameraId) this.focusedCameraId = null;
 
@@ -137,8 +137,10 @@ class CameraApp {
 		this.layoutButtons.forEach(btn => btn.classList.remove("active"));
 
 		// Activate selected layout
-		button.classList.add("active");
-		this.currentLayout = button.dataset.layout;
+		if (this.activeStreams.length > 0) {
+			button.classList.add("active");
+			this.currentLayout = button.dataset.layout;
+		} else this.currentLayout = "0x0";
 
 		// Clear focus when layout is changed
 		this.focusedCameraId = null;
